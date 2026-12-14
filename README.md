@@ -39,7 +39,8 @@ Barcelona lleva años regulando los pisos turísticos. En este proyecto limpié 
 
 Cada fila es **un anuncio en un año concreto**. Un mismo anuncio puede aparecer en los dos años, así que la clave única es `anio` + `id`.
 
-> [!NOTE]
+> ![Nota](https://img.shields.io/badge/%E2%84%B9%EF%B8%8F_NOTA-0969da?style=for-the-badge)
+>
 > Para comparar años solo se usan los anuncios **activos** (`activo = Sí`), es decir, los que tuvieron al menos una reseña en los últimos 12 meses. Así se compara lo que de verdad se alquila en cada año y no los anuncios abandonados.
 
 <details>
@@ -148,7 +149,8 @@ valla_alta = P75 + 1,5 × RIC
 
 Un precio fuera de los límites (vallas) se clasifica como **valor atípico**.
 
-> [!NOTE]
+> ![Nota](https://img.shields.io/badge/%E2%84%B9%EF%B8%8F_NOTA-0969da?style=for-the-badge)
+>
 > **Clave del análisis:** el RIC se calcula **segmentado por año y por tipo de alojamiento**. Por año, porque los precios de 2019 y de 2026 corresponden a mercados distintos. Por tipo, porque un piso entero y una habitación tienen distribuciones de precio diferentes: con un único RIC global, las habitaciones (más baratas) reducían el límite superior y la mayoría de los "atípicos" eran pisos enteros con precios normales para su categoría.
 
 <details>
@@ -192,7 +194,8 @@ El script completo está en [`1. SQL/05_limpieza_por_anio_RIC.sql`](1.%20SQL/05_
 
 </details>
 
-> [!IMPORTANT]
+> ![Importante](https://img.shields.io/badge/%E2%9D%97_IMPORTANTE-8250df?style=for-the-badge)
+>
 > Los anuncios con precio atípico **no se eliminan**. Se marcan con `precio_valido = 0` y su precio depurado queda como nulo. Así se mantienen en los recuentos, pero no sesgan la mediana.
 
 ### 4 · Enriquecimiento de datos
@@ -240,7 +243,8 @@ El precio mediano de un piso entero por noche pasa de **100 € a 228 €**: sub
 | 💼 | **Más profesionales:** % de anuncios de anfitriones con más de 10 pisos | 24 % | **46 %** |
 | 💶 | **Más caro:** mediana de un piso entero por noche | 100 € | **228 €** (+128 %) |
 
-> [!IMPORTANT]
+> ![Importante](https://img.shields.io/badge/%E2%9D%97_IMPORTANTE-8250df?style=for-the-badge)
+>
 > **Conclusión:** hoy hay menos anuncios, pero son más caros, son sobre todo pisos enteros, se concentran en el centro y están cada vez más en manos de anfitriones profesionales.
 
 ---
@@ -306,7 +310,8 @@ La galería web del informe y las imágenes de este README se publican desde la 
 
 ## 8. Límites del análisis
 
-> [!CAUTION]
+> ![Precaución](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F_PRECAUCI%C3%93N-cf222e?style=for-the-badge)
+>
 > - Son **dos fotos** de fechas distintas, no la evolución año a año. Puede haber efecto de temporada (julio frente a septiembre).
 > - El precio es el que publica el anfitrión para esa fecha, no el que realmente se cobra.
 > - "Activo" se mide con reseñas, así que es una aproximación. Un piso alquilado sin reseñas aparecería como no activo.
