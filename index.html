@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe Airbnb Barcelona</title>
+<meta name="description" content="Informe de Power BI: cómo ha cambiado Airbnb en Barcelona entre 2019 y 2026. Proyecto de Jhannet Pacheco.">
+<meta property="og:title" content="Airbnb en Barcelona: ¿qué ha cambiado entre 2019 y 2026?">
+<meta property="og:description" content="Informe de Power BI con SQL Server · Jhannet Pacheco">
+<style>
+  :root {
+    --bg: #14181f; --panel: #1d232d; --line: #2c3440;
+    --ink: #f4efe9; --muted: #a3acb9;
+    --accent: #ef6f5e; --accent-2: #f2b36b; --teal: #4fb8a8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1.2px, transparent 1.2px);
+    background-size: 26px 26px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  header { padding: 56px 0 28px; }
+  .tag { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .tag::before { content: ""; width: 30px; height: 3px; background: var(--accent-2); border-radius: 2px; }
+  h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin-top: 14px; max-width: 900px; }
+  h1 span { color: var(--accent); }
+  .sub { margin-top: 14px; font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 760px; }
+  .meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .author { display: flex; align-items: center; gap: 12px; margin-right: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #1a1a1a; }
+  .author small { display: block; color: var(--muted); font-size: 13px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1a1a; }
+
+  .note { margin-top: 26px; padding: 12px 16px; border-left: 4px solid var(--teal); background: rgba(79,184,168,.08); border-radius: 6px; color: var(--muted); font-size: 14px; max-width: 760px; }
+
+  nav.index { margin: 10px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.index a { text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  nav.index a:hover { color: var(--ink); border-color: var(--accent-2); }
+
+  main { padding: 16px 0 40px; display: grid; gap: 34px; }
+  .page { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; scroll-margin-top: 16px; }
+  .page-head { padding: 22px 26px 16px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: baseline; }
+  .num { grid-row: span 2; font-size: 15px; font-weight: 700; color: var(--bg); background: var(--c, var(--accent)); border-radius: 8px; padding: 4px 10px; }
+  .page h2 { font-size: clamp(19px, 2.4vw, 24px); font-weight: 700; }
+  .page p { color: var(--muted); font-size: 15px; }
+  .page p b { color: var(--ink); font-weight: 600; }
+  .shot { display: block; width: 100%; background: #fff; border: 0; padding: 0; cursor: zoom-in; position: relative; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot::after { content: "Ampliar"; position: absolute; right: 12px; bottom: 12px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(20,24,31,.85); color: var(--ink); opacity: 0; transition: opacity .15s; }
+  .shot:hover::after, .shot:focus-visible::after { opacity: 1; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  /* visor ampliado */
+  .viewer { position: fixed; inset: 0; background: rgba(10,12,16,.94); display: none; z-index: 10; }
+  .viewer.open { display: flex; flex-direction: column; }
+  .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: var(--ink); font-size: 15px; }
+  .viewer-bar button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+  .viewer-bar button:hover { border-color: var(--accent); }
+  .viewer-img { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 0 16px 16px; }
+  .viewer-img img { max-width: 100%; height: auto; background: #fff; border-radius: 8px; }
+  .viewer-nav { display: flex; gap: 8px; }
+
+  @media (max-width: 640px) {
+    header { padding-top: 36px; }
+    .page-head { padding: 18px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="tag">Informe de Power BI</div>
+  <h1>Airbnb en Barcelona: ¿qué ha cambiado entre <span>2019 y 2026?</span></h1>
+  <p class="sub">Seis páginas del informe construido con SQL Server y Power BI sobre más de 35.000 anuncios de Inside Airbnb.</p>
+  <div class="meta">
+    <div class="author">
+      <div class="avatar">JP</div>
+      <div>Jhannet Pacheco<small>Analista de datos</small></div>
+    </div>
+    <a class="btn primary" href="https://github.com/jhannetpacheco-wq/Airbnb">Ver el proyecto en GitHub</a>
+    <a class="btn" href="informe_airbnb_barcelona.pdf" download>Descargar el informe (PDF)</a>
+  </div>
+  <p class="note">Las imágenes son una exportación del informe de Power BI. Todos los indicadores se calculan sobre anuncios activos (con al menos una reseña en los últimos 12 meses) y los precios son medianas sin valores atípicos.</p>
+</header>
+
+<div class="wrap">
+  <nav class="index" aria-label="Páginas del informe">
+    <a href="#p1">1 · Portada</a>
+    <a href="#p2">2 · Hay menos Airbnb</a>
+    <a href="#p3">3 · ¿Qué se alquila?</a>
+    <a href="#p4">4 · Profesionales</a>
+    <a href="#p5">5 · Precio</a>
+    <a href="#p6">6 · El centro</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section class="page" id="p1" style="--c: var(--accent-2)">
+    <div class="page-head"><span class="num">1</span>
+      <h2>Resumen general</h2>
+      <p>Los cuatro indicadores clave y la evolución de los anuncios <b>publicados</b> y <b>activos</b> entre 2019 y 2026.</p>
+    </div>
+    <button class="shot" data-i="0" aria-label="Ampliar la página 1"><img src="img/pagina_1.png" alt="Página 1 del informe: resumen general con indicadores clave" loading="lazy"></button>
+  </section>
+
+  <section class="page" id="p2" style="--c: var(--accent)">
+    <div class="page-head"><span class="num">2</span>
+      <h2>Hay menos Airbnb en Barcelona</h2>
+      <p>Los anuncios activos caen un <b>26,7 %</b> y los anfitriones, un <b>57,7 %</b>. El mapa muestra la variación por distrito.</p>
+    </div>
+    <button class="shot" data-i="1" aria-label="Ampliar la página 2"><img src="img/pagina_2.png" alt="Página 2 del informe: anuncios y anfitriones por año y mapa de variación por distrito" loading="lazy"></button>
+  </section>
+
+  <section class="page" id="p3" style="--c: var(--teal)">
+    <div class="page-head"><span class="num">3</span>
+      <h2>¿Qué se alquila?</h2>
+      <p>Los pisos enteros pasan del <b>49 %</b> al <b>80,5 %</b> de la oferta, mientras las habitaciones privadas caen un <b>73,7 %</b>.</p>
+    </div>
+    <button class="shot" data-i="2" aria-label="Ampliar la página 3"><img src="img/pagina_3.png" alt="Página 3 del informe: reparto de la oferta por tipo de alojamiento" loading="lazy"></button>
+  </section>
+
+  <section class="page" id="p4" style="--c: #9b8cf0">
+    <div class="page-head"><span class="num">4</span>
+      <h2>El mercado pasó a manos de profesionales</h2>
+      <p>Los anuncios de anfitriones con más de 10 pisos pasan del <b>24,3 %</b> al <b>46 %</b>; los de particulares bajan del <b>32,7 %</b> al <b>15,6 %</b>.</p>
+    </div>
+    <button class="shot" data-i="3" aria-label="Ampliar la página 4"><img src="img/pagina_4.png" alt="Página 4 del informe: reparto de anuncios por tipo de anfitrión" loading="lazy"></button>
+  </section>
+
+  <section class="page" id="p5" style="--c: var(--accent)">
+    <div class="page-head"><span class="num">5</span>
+      <h2>Y por eso es más del doble de caro</h2>
+      <p>La mediana por noche de un piso entero sube un <b>128 %</b> (de 100 € a 228 €) y la de una habitación privada, un <b>140 %</b>. Sube en todos los distritos.</p>
+    </div>
+    <button class="shot" data-i="4" aria-label="Ampliar la página 5"><img src="img/pagina_5.png" alt="Página 5 del informe: mediana de precio por tipo de alojamiento y por distrito" loading="lazy"></button>
+  </section>
+
+  <section class="page" id="p6" style="--c: var(--accent-2)">
+    <div class="page-head"><span class="num">6</span>
+      <h2>Se concentran en el centro</h2>
+      <p>Todos los distritos pierden anuncios, pero la periferia mucho más (<b>Nou Barris −67,1 %</b>). El Eixample ya reúne el <b>40 %</b> de la oferta.</p>
+    </div>
+    <button class="shot" data-i="5" aria-label="Ampliar la página 6"><img src="img/pagina_6.png" alt="Página 6 del informe: anuncios por distrito y mapa" loading="lazy"></button>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fuente: Inside Airbnb, Barcelona (julio 2019 y septiembre 2026). Elaboración propia con SQL Server y Power BI.</span>
+    <a href="https://github.com/jhannetpacheco-wq/Airbnb">github.com/jhannetpacheco-wq/Airbnb</a>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Página ampliada">
+  <div class="viewer-bar">
+    <span id="viewer-title"></span>
+    <div class="viewer-nav">
+      <button id="prev" aria-label="Página anterior">‹ Anterior</button>
+      <button id="next" aria-label="Página siguiente">Siguiente ›</button>
+      <button id="close" aria-label="Cerrar">Cerrar ✕</button>
+    </div>
+  </div>
+  <div class="viewer-img"><img id="viewer-img" alt=""></div>
+</div>
+
+<script>
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var viewer = document.getElementById('viewer');
+  var vImg = document.getElementById('viewer-img');
+  var vTitle = document.getElementById('viewer-title');
+  var current = 0;
+  function show(i) {
+    current = (i + shots.length) % shots.length;
+    var img = shots[current].querySelector('img');
+    vImg.src = img.src; vImg.alt = img.alt;
+    vTitle.textContent = (current + 1) + ' / ' + shots.length + ' · ' + shots[current].closest('.page').querySelector('h2').textContent;
+  }
+  function open(i) { show(i); viewer.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('close').focus(); }
+  function close() { viewer.classList.remove('open'); document.body.style.overflow = ''; shots[current].focus(); }
+  shots.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
+  document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(current + 1); });
+  document.getElementById('close').addEventListener('click', close);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('viewer-img')) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>
+</body>
+</html>
