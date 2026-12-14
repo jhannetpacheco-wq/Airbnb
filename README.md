@@ -12,7 +12,7 @@
 
 Barcelona lleva años regulando los pisos turísticos. En este proyecto limpié y analicé más de **35.000 anuncios** de Airbnb con **SQL Server** y **Power BI** para contar, con datos, cómo ha cambiado Airbnb en la ciudad entre dos momentos: **julio de 2019** y **septiembre de 2026**.
 
-![Índice](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_0.png)
+![Índice](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_0.png)
 
 1. [Los datos](#datos)
 2. [Las preguntas](#preguntas)
@@ -26,7 +26,7 @@ Barcelona lleva años regulando los pisos turísticos. En este proyecto limpié 
 
 <a id="datos"></a>
 
-![1. Los datos](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_1.png)
+![1. Los datos](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_1.png)
 
 - **Fuente:** [Inside Airbnb](https://insideairbnb.com/), datos públicos extraídos de la web de Airbnb para Barcelona.
 - **Base de datos:** SQL Server, base `Airbnb`, de solo lectura. Por eso la limpieza se hace con tablas temporales (`#`).
@@ -66,7 +66,7 @@ Cada fila es **un anuncio en un año concreto**. Un mismo anuncio puede aparecer
 
 <a id="preguntas"></a>
 
-![2. Las preguntas](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_2.png)
+![2. Las preguntas](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_2.png)
 
 | Pregunta | Qué se mide |
 |---|---|
@@ -76,7 +76,7 @@ Cada fila es **un anuncio en un año concreto**. Un mismo anuncio puede aparecer
 
 <a id="proceso"></a>
 
-![3. Proceso](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_3.png)
+![3. Proceso](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_3.png)
 
 El flujo de trabajo tiene seis etapas: las cuatro primeras preparan **cada periodo por separado** en SQL, la quinta integra 2019 y 2026 en una sola tabla y la sexta la lleva al modelo de Power BI.
 
@@ -212,24 +212,24 @@ Power BI no admite tablas temporales, así que la misma lógica se implementa en
 
 <a id="resultados"></a>
 
-![4. Resultados](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_4.png)
+![4. Resultados](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_4.png)
 
-![Cinco cambios en siete años](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/resultado_conclusiones.png)
+![Cinco cambios en siete años](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/grafico_conclusiones.png)
 
 ### 📉 ¿Hay más o menos Airbnb?
-![Anuncios activos en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/resultado_anuncios.png)
+![Anuncios activos en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/grafico_anuncios.png)
 
 En 2026 hay **3.611 anuncios activos menos** que en 2019. La oferta de Airbnb en Barcelona se ha reducido un 27 %.
 
 ### 🏠 ¿Qué se alquila, quién y dónde?
-![Pisos enteros, profesionales y Eixample en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/resultado_mercado.png)
+![Pisos enteros, profesionales y Eixample en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/grafico_mercado.png)
 
 - **Pisos enteros:** pasan de ser la mitad de los anuncios a ser 8 de cada 10.
 - **Profesionales:** casi la mitad de los anuncios ya son de anfitriones con más de 10 pisos. En 2019 era uno de cada cuatro.
 - **Eixample:** el distrito del centro concentra cada vez más anuncios.
 
 ### 💶 ¿Es más caro?
-![Precio mediano de un piso entero en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/resultado_precio.png)
+![Precio mediano de un piso entero en 2019 y 2026](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/grafico_precio.png)
 
 El precio mediano de un piso entero por noche pasa de **100 € a 228 €**: sube un **128 %**. Por cada 100 € que costaba una noche en 2019, hoy cuesta 228 €.
 
@@ -249,13 +249,13 @@ El precio mediano de un piso entero por noche pasa de **100 € a 228 €**: sub
 
 <a id="power-bi"></a>
 
-![5. Modelo de Power BI](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_5.png)
+![5. Modelo de Power BI](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_5.png)
 
 El informe usa la tabla `Anuncios` y una tabla de medidas DAX. Responde a las tres preguntas: **cuántos hay**, **qué se alquila y a qué precio**, y **quién alquila y dónde**, con un mapa por barrio.
 
 📊 **[Ver las 6 páginas del informe en la web](https://jhannetpacheco-wq.github.io/Airbnb/)** o [descargarlo en PDF](https://jhannetpacheco-wq.github.io/Airbnb/informe_airbnb_barcelona.pdf).
 
-[![Página 1 del informe de Power BI](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/pagina_1.png)](https://jhannetpacheco-wq.github.io/Airbnb/)
+[![Página 1 del informe de Power BI](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/grafico_informe_portada.png)](https://jhannetpacheco-wq.github.io/Airbnb/)
 
 <details>
 <summary><b>Ver las medidas DAX principales</b></summary>
@@ -286,7 +286,7 @@ CALCULATE(
 
 <a id="estructura"></a>
 
-![6. Estructura del repositorio](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_6.png)
+![6. Estructura del repositorio](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_6.png)
 
 ```
 Airbnb/
@@ -302,7 +302,7 @@ La galería web del informe y las imágenes de este README se publican desde la 
 
 <a id="reproducir"></a>
 
-![7. Cómo reproducirlo](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_7.png)
+![7. Cómo reproducirlo](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_7.png)
 
 1. Tener en SQL Server una base `Airbnb` con las tablas `listings`, `listings_kaggle_2019` y `neighbourhoods` (datos de Inside Airbnb).
 2. **SQL:** abrir [`1. SQL/05_limpieza_por_anio_RIC.sql`](1.%20SQL/05_limpieza_por_anio_RIC.sql) en DBeaver o SSMS y ejecutarlo de arriba abajo en la **misma pestaña**, porque las tablas `#` solo existen en esa conexión.
@@ -310,7 +310,7 @@ La galería web del informe y las imágenes de este README se publican desde la 
 
 <a id="limites"></a>
 
-![8. Límites del análisis](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_8.png)
+![8. Límites del análisis](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_8.png)
 
 > ![Precaución](https://img.shields.io/badge/%E2%9A%A0%EF%B8%8F_PRECAUCI%C3%93N-cf222e?style=for-the-badge)
 >
@@ -322,7 +322,7 @@ La galería web del informe y las imágenes de este README se publican desde la 
 
 <a id="proximos"></a>
 
-![9. Próximos pasos](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_9.png)
+![9. Próximos pasos](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_9.png)
 
 - Añadir años intermedios para ver la tendencia.
 - Cruzar los datos con el registro oficial de licencias turísticas.
@@ -330,6 +330,6 @@ La galería web del informe y las imágenes de este README se publican desde la 
 
 <a id="autora"></a>
 
-![Autora](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/titulo_10.png)
+![Autora](https://raw.githubusercontent.com/jhannetpacheco-wq/Airbnb/gh-pages/img/encabezado_10.png)
 
 **Jhannet Pacheco**, analista de datos. [github.com/jhannetpacheco-wq](https://github.com/jhannetpacheco-wq)
